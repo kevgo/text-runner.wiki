@@ -37,7 +37,7 @@ wire format communication during testing of a library that exposes a "hello" met
   ```json
   {
     "command": "sayHello",
-    "params": "world",
+    "nodes": [AstNodeList],
     "timeout": 1000
   }
   ```
