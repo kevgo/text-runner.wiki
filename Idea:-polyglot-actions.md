@@ -4,7 +4,7 @@ So that I can code handler functions in the programming language I am familiar w
 And my handler functions can interact with my library programmatically.
 
 #### Todo
-- [x] play around with [Gauge](https://gauge.org) architected
+- [x] play around with [Gauge](https://gauge.org) 
 - [ ] suggest to Gauge team to extract their parser into a `parser plugin` that returns test suites as JSON data
 
 #### Architecture
