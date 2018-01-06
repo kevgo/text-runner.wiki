@@ -3,6 +3,11 @@ I want to be able to implement actions in the language my tool is written in
 So that I can code handler functions in the programming language I am familiar with
 And my handler functions can interact with my library programmatically.
 
+#### Todo
+- [ ] play around with [Gauge](https://gauge.org/index.html) is architected
+- [ ] see how it is architected
+- [ ] maybe we can use their infrastructure?
+
 #### Architecture
 The runtime is split into two parts: the `main runtime` and the `activity runner`.
 
