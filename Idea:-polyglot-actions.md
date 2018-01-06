@@ -5,7 +5,7 @@ And my handler functions can interact with my library programmatically.
 
 #### Todo
 - [x] play around with [Gauge](https://gauge.org) architected
-- [ ] suggest to Gauge team to extract their parser into a `parser plugin` that returns test suites
+- [ ] suggest to Gauge team to extract their parser into a `parser plugin` that returns test suites as JSON data
 
 #### Architecture
 Ideally this is built as a plugin to [Gauge](https://gauge.org), and follow the basic architecture of it.
