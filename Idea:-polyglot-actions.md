@@ -3,13 +3,29 @@ I want to be able to implement actions in the language my tool is written in
 So that I can code handler functions in the programming language I am familiar with
 And my handler functions can interact with my library programmatically.
 
-__Notes:__
-- extract the part that runs actions from the main runtime into its own process called "action runner"
-- the main runtime and the action runner coordinate via an RPC mechanism like (web)socket, Thrift, or whatever
-- the user is responsible for creating the action runner
-- we provide helper libraries for common languages that make creating an action runner as simple as defining the actions is today, by spinning up the action runner process and IPC listener, finding the actions the user has defined, and calling them on demand
+#### Architecture
+The runtime is split into two parts: the `main runtime` and the `activity runner`.
 
-__Communication Protocol:__
+##### main runtime
+- written in Go
+- parses the Markdown into an AST
+- finds the active blocks and link targets
+- instantiates the activity runner
+- for each active block found, sends a command to the activity runner to run that activity and get the result
+- renders the outcome of the activity via a formatter
+
+#### activity runner
+- written in the target language by the user using a TextRunner framework for that language
+- a standalone process, reads and compiles the production code
+- receives commands from the main runtime, executes them, and returns the outcomes
+
+The main runtime and the action runner coordinate via an RPC mechanism.
+This could be either stdin/out, or via a (web)socket
+
+#### Concerns
+- this would require that the Go codebase compiles a separate binary that contains the handler functions and parts of the product - not sure if this is possible
+
+#### Communication Protocol
 - the main runtime parses the documentation and sends a "runAction" command via IPC to the action runtime
 - the action runtime replies with formatter messages and test outcomes, which are rendered by the main runtime to the user
 - the wire protocol over the IPC channel is JSON
