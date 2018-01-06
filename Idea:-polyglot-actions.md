@@ -13,4 +13,7 @@ And my handler functions can interact with my library programmatically.
   This would make Gauge a general-purpose test automation platform that can cover end-user documentation (via its  TextRunner plugin), Markdown test suites (via its Gauge plugin), and example-based tests (via its Gherkin plugin).
 
 #### Concerns
-- it is fundamentally impossible to extract Go code out of Markdown and dynamically compile it into the test binary. The approach to use here is to use TestRunner as some form of Preprocessor that generates a `.go` file out of content in the documentation, which is then compiled by the user into the test runner using 
+When using a compiled language, it is fundamentally impossible to extract source code out of end-user facing Markdown and dynamically compile it into the test binary. The approach to use here would be:
+- have a "preprocessor" parse the Markdown and generate a `.go` or `.java` file out of content in the documentation. This file could contain functions named `<filename>-<line>-<column>` to identify them uniquely.
+- compile this file as part of the test suite
+- run the test suite
