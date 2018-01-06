@@ -23,7 +23,8 @@ The main runtime and the action runner coordinate via an RPC mechanism.
 This could be either stdin/out, or via a (web)socket
 
 #### Concerns
-- this would require that the Go codebase compiles a separate binary that contains the handler functions and parts of the product - not sure if this is possible
+- in Go this would require a separate binary that gets compiled - this is possible but cumbersome
+- need to make sure the TextRunner stuff does not get included into the production binary
 
 #### Communication Protocol
 - the main runtime parses the documentation and sends a "runAction" command via IPC to the action runtime
