@@ -36,9 +36,9 @@ wire format communication during testing of a library that exposes a "hello" met
 1. main runtime sends: 
   ```json
   {
-    command: "sayHello",
-    params: "world",
-    timeout: 1000
+    "command": "sayHello",
+    "params": "world",
+    "timeout": 1000
   }
   ```
 
