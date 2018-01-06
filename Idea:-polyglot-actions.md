@@ -1,7 +1,7 @@
-As a developer writing a tutorial for a software tool or library I have built
+> When testing tutorials for tools/libraries written in a different language
 I want to be able to implement actions in the language my tool is written in
-So that my actions can call my library programmatically similar to how a developer would 
-And I can code custom actions in the programming language I am familiar with.
+So that I can code handler functions in the programming language I am familiar with
+And my handler functions can interact with my library programmatically.
 
 __Notes:__
 - extract the part that runs actions from the main runtime into its own process called "action runner"
