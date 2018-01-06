@@ -36,25 +36,25 @@ wire format communication during testing of a library that exposes a "hello" met
 1. main runtime sends: 
   ```json
   {
-    "command": "runAction",
-    "name": "callHello",
-    "argument": "world"
+    command: "sayHello",
+    params: "world",
+    timeout: 1000
   }
   ```
+
+1. action runner replies with:
+  ```json
+  {
+    "event": "setTitle",
+    "title": "calling 'hello' with 'world'"
+  }
+  ```
+
+1. action runner calls the "hello" function with parameter "world"
 
 1. action runner sends:
   ```json
   {
-    "event": "action.start",
-    "activity": "calling 'hello' with 'world'"
-  }
-  ```
-
-1. action runner calls "hello" with parameter "world"
-
-1. action runner sends:
-  ```json
-  {
-    "event": "action.success"
+    "event": "success"
   }
   ```
