@@ -1,10 +1,13 @@
 # TextRunner Go Core Architecture
 
+This idea is similar to the `PickleRunner` idea for Cucumber and could be based on the same code base.
+
+
 ## Why not use an outside Go binary like [Gauge](https://gauge.org)
 
-- installation is hard: people/CI Servers have to determine and download the correct binary for their system. Very often (always?) there is already a programming language used that has a package manager to bring dependencies and other test tools onto the developer machine
-- this would almost always result in a global installation of Text-Runner on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
-- the Gauge workflow of installing the right binary first, then installing one or more language runtimes inside Gauge is cumbersome and complicated
+- Installation is hard: people/CI Servers have to determine and download the correct binary for their system. Very often (always?) there is already a programming language used that has a package manager to bring dependencies and other test tools onto the developer machine. No point in reinventing that.
+- This would almost always result in a global installation of Text-Runner on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
+- The Gauge workflow of installing the right binary first, then installing one or more language runtimes inside Gauge is cumbersome and complicated. There are already package managers for most languages. No point in reinventing them here.
 - the Gauge architecture requires HTTP connections between the subprocesses. This can cause problems with firewalls.
 - not all systems want to run a CLI binary. Some use cases might be better served with a JS or Java API, for example when building integrations into IDEs or larger build pipelines.
 
@@ -14,11 +17,22 @@
 The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Go (`core`).
 
 
+## Installation
+
+- the wrapper is installed using the package manager of the code base (`npm install -D text-runner`)
+- the wrapper downloads the correct version of the core for the platform it is running at, it could also contain all the possible binaries or at least the most commonly used ones
+- the wrapper provides a binary that is called to run a test
+
+
 ## Operation
 
-Using this architecture works as follows:
-- the wrapper is installed using the package manager of the code base (`npm install -D text-runner`). It downloads the correct version of the core for the platform it is running at.
-- the wrapper provides a binary that is called to run a test (`text-run run *.md`)
+To run a test, the user calls the binary provided by the wrapper:
+
+```
+text-run run *.md
+```
+
+Now this happens:
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
 - the wrapper calls the GoCore as a subprocess
 - wrapper and core communicate via IO streams:
