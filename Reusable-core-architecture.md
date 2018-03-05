@@ -39,7 +39,7 @@ Inside Text-Runner, the following things happen:
   - `StdIn` to core: command for core to execute
   - `StdErr` from core: command for wrapper to execute
   - `StdOut` from core: output to print to the terminal
-- when starting up, the core finds the documentation files to test, parses them, and compiles the list of steps to run
+- when starting up, the core finds the documentation files to test, parses them, and compiles the list of tests to run
 - when running tests, the core sends commands to the parent process (via `StdErr`):
   - `runStep` - runs the step with the given name and data payload
 - when receiving the `runStep` command, the wrapper runs the given step and returns test results to the core via `StdIn`
