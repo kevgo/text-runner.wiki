@@ -9,7 +9,7 @@ This idea is similar to the `PickleRunner` idea for Cucumber and could be based 
 - This would almost always result in a global installation of Text-Runner on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
 - The Gauge workflow of installing the right binary first, then installing one or more language runtimes inside Gauge is cumbersome and complicated. There are already package managers for most languages. No point in reinventing them here.
 - the Gauge architecture requires HTTP connections between the subprocesses. This can cause problems with firewalls.
-- not all systems want to run a CLI binary. Some use cases might be better served with a JS or Java API, for example when building integrations into IDEs or larger build pipelines.
+- not all test environments want to run a CLI binary for testing. Some use cases might be better served with a JS or Java API, for example when building integrations into IDEs or larger build pipelines.
 
 
 ## Architecture
