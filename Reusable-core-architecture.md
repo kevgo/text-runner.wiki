@@ -42,4 +42,4 @@ Inside Text-Runner, the following things happen:
 - when starting up, the core finds the documentation files to test, parses them, and compiles the list of tests to run
 - to executing each test in the test list, the core sends a `runStep` command to the parent process (via `StdErr`). 
 - when receiving the `runStep` command, the wrapper runs the step with the given name and returns the outcome to the core via a `runResult` command sent to the core's `StdIn`.
-- the formatters run in core. Their output goes to `StdOut`. The wrapper simply forwards this output stream to the terminal (or parses newline-delimited JSON out of it or whatever)
+- the formatters run in core. Their output goes to `StdOut`. The wrapper simply forwards this output stream to the terminal.
