@@ -29,12 +29,12 @@ The wrapper provides a CLI command that is called to run a test, i.e. `node_modu
 To run a test, the user calls the binary provided by the wrapper:
 
 ```
-text-run run *.md
+text-run *.md
 ```
 
 Now this happens:
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
-- the wrapper calls the GoCore as a subprocess, forwarding the appropriate command-line options (in our example `run *.md`)
+- the wrapper calls the GoCore as a subprocess, forwarding the appropriate command-line options (in our example `*.md`)
 - wrapper and core communicate via IO streams:
   - `StdIn` to core: command for core to execute
   - `StdErr` from core: command for wrapper to execute
