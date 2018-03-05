@@ -1,3 +1,6 @@
+__This is obsolete with the new [[Reusable core architecture]].__
+
+
 > When using TextRunner
 I don't want to have to install dependencies like Node.JS on my system
 So that using TextRunner is as easy as any other binary.
