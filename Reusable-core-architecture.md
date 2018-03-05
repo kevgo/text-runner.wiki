@@ -34,13 +34,13 @@ text-run *.md
 
 Now this happens:
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
-- the wrapper calls the GoCore as a subprocess, forwarding the appropriate command-line options (in our example `*.md`)
+- the wrapper calls the core as a subprocess, forwarding the appropriate command-line options (in our example `*.md`)
 - wrapper and core communicate via IO streams:
   - `StdIn` to core: command for core to execute
   - `StdErr` from core: command for wrapper to execute
   - `StdOut` from core: output to print to the terminal
 - when starting up, the core finds the documentation files to test, parses them, and compiles the list of steps to run
-- when running tests, the GoCore sends commands to the parent process (via `StdErr`):
+- when running tests, the core sends commands to the parent process (via `StdErr`):
   - `runStep` - runs the step with the given name and data payload
 - when receiving the `runStep` command, the wrapper runs the given step and returns test results to the core via `StdIn`
-- the formatters run in GoCore. Their output goes to `StdOut`. The wrapper simply forwards this output stream to the terminal (or parses newline-delimited JSON out of it or whatever)
+- the formatters run in core. Their output goes to `StdOut`. The wrapper simply forwards this output stream to the terminal (or parses newline-delimited JSON out of it or whatever)
