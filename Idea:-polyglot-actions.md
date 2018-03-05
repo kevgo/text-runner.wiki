@@ -1,3 +1,5 @@
+__This idea is deprecated in favor of [[Reusable core architecture]].__
+
 > When testing tutorials for tools/libraries written in a different language
 I want to be able to implement actions in the language my tool is written in
 So that I can code handler functions in the programming language I am familiar with
