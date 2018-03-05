@@ -5,7 +5,7 @@ This idea is similar to the `PickleRunner` idea for Cucumber and could be based 
 
 ## Why not use an outside Go binary like [Gauge](https://gauge.org)
 
-- Installation is hard: people/CI Servers have to determine and download the correct binary for their system. Very often there is already a programming language used that has a package manager to bring dependencies and other test tools onto the developer machine. No point in reinventing that.
+- Installation is hard: people/CI Servers have to determine and download the correct binary for their system. Very often there is already a programming language used that has a package manager to bring dependencies and other test tools onto the developer machine. No point in reinventing this delivery mechanism.
 - This would almost always result in a global installation of Text-Runner on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
 - The Gauge workflow of installing the right binary first, then installing one or more language runtimes inside Gauge is cumbersome and complicated. There are already package managers for most languages. No point in reinventing them here.
 - the Gauge architecture requires HTTP connections between the subprocesses. This can cause problems with firewalls.
