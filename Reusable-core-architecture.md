@@ -11,7 +11,7 @@
 
 ## Architecture
 
-The architecture consists of a language-specific __wrapper__, for example written in JavaScript or Java, and a reusable core written in Go (`GoCore`).
+The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Go (`core`).
 
 
 ## Operation
