@@ -15,13 +15,13 @@ This idea is similar to the `PickleRunner` idea for Cucumber and could be based 
 ## Architecture
 
 The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Go (`core`).
+The wrapper provides a CLI command that is called to run a test, i.e. `node_modules/.bin/text-run`
 
 
 ## Installation
 
 - TextRunner is installed by installing the language-specific wrapper via the package manager used by the code base, e.g. `npm install -D text-runner`
 - the wrapper downloads the correct version of the core for its version and the platform it is running at. It could also contain all the possible binaries to make this step unnecessary.
-- the wrapper provides a CLI command that is called to run a test, i.e. `node_modules/.bin/text-run`
 
 
 ## Operation
