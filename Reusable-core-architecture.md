@@ -3,7 +3,7 @@
 ## Why not use an outside Go binary like [Gauge](https://gauge.org)
 
 - installation is hard: people/CI Servers have to determine and download the correct binary for their system. Very often (always?) there is already a programming language used that has a package manager to bring dependencies and other test tools onto the developer machine
-- this would almost always result in a global installation on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
+- this would almost always result in a global installation of Text-Runner on the developer machine. It is better to use project-specific versions of all test tools including Text-Runner
 - the Gauge workflow of installing the right binary first, then installing one or more language runtimes inside Gauge is cumbersome and complicated
 - the Gauge architecture requires HTTP connections between the subprocesses. This can cause problems with firewalls.
 - not all systems want to run a CLI binary. Some use cases might be better served with a JS or Java API, for example when building integrations into IDEs or larger build pipelines.
