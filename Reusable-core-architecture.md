@@ -17,8 +17,8 @@ The architecture consists of a language-specific `wrapper`, for example written 
 ## Operation
 
 Using this architecture works as follows:
-- the wrapper is installed using the package manager of the code base ("npm install text-runner"). It downloads the correct version of the core for the platform it is running at.
-- the wrapper provides a binary that is called to run a test ("text-run run *.md")
+- the wrapper is installed using the package manager of the code base (`npm install -D text-runner`). It downloads the correct version of the core for the platform it is running at.
+- the wrapper provides a binary that is called to run a test (`text-run run *.md`)
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
 - the wrapper calls the GoCore as a subprocess
 - wrapper and core communicate via IO streams:
