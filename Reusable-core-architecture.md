@@ -32,7 +32,7 @@ To run a test, the user calls the binary provided by the wrapper:
 text-run *.md
 ```
 
-Now this happens:
+Inside Text-Runner, the following things happen:
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
 - the wrapper calls the core as a subprocess, forwarding the appropriate command-line options (in our example `*.md`)
 - wrapper and core communicate via IO streams:
