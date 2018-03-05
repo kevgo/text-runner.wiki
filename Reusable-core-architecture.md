@@ -34,7 +34,7 @@ text-run run *.md
 
 Now this happens:
 - the wrapper finds and parses the step implementations for the code base (located in the `text-run` directory) 
-- the wrapper calls the GoCore as a subprocess
+- the wrapper calls the GoCore as a subprocess, forwarding the appropriate command-line options (in our example `run *.md`)
 - wrapper and core communicate via IO streams:
   - `StdIn` to core: command for core to execute
   - `StdErr` from core: command for wrapper to execute
