@@ -19,9 +19,9 @@ The architecture consists of a language-specific `wrapper`, for example written 
 
 ## Installation
 
-- the wrapper is installed using the package manager of the code base (`npm install -D text-runner`)
-- the wrapper downloads the correct version of the core for the platform it is running at, it could also contain all the possible binaries or at least the most commonly used ones
-- the wrapper provides a binary that is called to run a test
+- TextRunner is installed by installing the language-specific wrapper via the package manager used by the code base, e.g. `npm install -D text-runner`
+- the wrapper downloads the correct version of the core for its version and the platform it is running at. It could also contain all the possible binaries to make this step unnecessary.
+- the wrapper provides a CLI command that is called to run a test, i.e. `node_modules/.bin/text-run`
 
 
 ## Operation
