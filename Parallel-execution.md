@@ -16,7 +16,7 @@
 - __ReadFile:__ filename --> file content
 - __ParseFile:__ Markdown text --> AST
 - __FindActivities:__ AST from file --> `ActivityList` for file
-- __MergeActivities:__ ActivityList[] --> ActivityList
+- __MergeActivities:__ ActivityLists --> ActivityList
 - __extractStandaloneActivities:__ `ActivityList` --> standalone ActivityList and given list minus the standalone activities
 - __extractIndependentActivities:__ `ActivityList` --> independent ActivityLists and given list minus the independent activities
 - __ParallelWorker:__ `ActivityList` --> executes all activities in parallel
