@@ -10,12 +10,12 @@
 - allow the user to define files/directories that can be executed independent of the rest of the documentation
 
 
-### Approach: Job Queue pattern
+### Approach: Job Queue pattern, functional transformation pipelines
 
 - __FindFiles:__ file glob from config or command line --> array of filenames
 - __ReadFile:__ filename --> file content
-- __ParseFile:__ Markdown content --> AST
-- __ParseAst:__ AST --> `ActivityList`
+- __ParseFile:__ Markdown text --> AST
+- __FindActivities:__ AST --> `ActivityList`
 - __extractStandaloneActivities:__ `ActivityList` --> standalone ActivityList and given list minus the standalone activities
 - __extractIndependentActivities:__ `ActivityList` --> independent ActivityLists and given list minus the independent activities
 - __ParallelWorker:__ `ActivityList` --> executes all activities in parallel
