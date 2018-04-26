@@ -17,6 +17,8 @@ This idea is similar to the `PickleRunner` idea for Cucumber and could be based 
 The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Go (`core`).
 The wrapper provides a CLI command that is called to run a test, i.e. `node_modules/.bin/text-run`
 
+Markdown parsers for Go:
+- [BlackFriday](https://github.com/russross/blackfriday): the most popular, does not give line numbers ([source](https://github.com/russross/blackfriday/blob/v2.0.0/node.go#L115))
 
 ## Installation
 
