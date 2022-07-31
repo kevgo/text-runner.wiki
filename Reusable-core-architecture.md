@@ -14,7 +14,7 @@ This idea is similar to the `PickleRunner` idea for Cucumber and could be based 
 
 ## Architecture
 
-The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Go (`core`).
+The architecture consists of a language-specific `wrapper`, for example written in JavaScript or Java, and a reusable core written in Rust (`core`).
 The wrapper provides a CLI command that is called to run a test, i.e. `node_modules/.bin/text-run`
 
 Markdown parsers for Go:
